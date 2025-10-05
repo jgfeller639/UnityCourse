@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -7,6 +8,13 @@ public class PlayerMovement : MonoBehaviour
    //camelCasing, WhatEverCasing, _localCasing, -LocalCasing
   public float moveSpeed = 10f;
 
+
+  public IEnumerator SpeedBoost(float boostAmount, float boostDuration)
+    {
+        moveSpeed *= boostAmount;  //big boost
+        yield return new WaitForSeconds(boostDuration);
+        moveSpeed /= boostAmount; //bye bye boost
+    }
   void Start()
     {
       
